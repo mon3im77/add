@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع كراء السيارات برو</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #0056b3;
+        }
+
+        /* Car Listings */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        #car-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-details h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #003d80;
+        }
+
+        .car-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .rent-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: auto; /* Pushes button to the bottom */
+        }
+
+        .rent-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Messages Section */
+        #messages-section {
+            background-color: #ffffff;
+            margin-top: 50px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .message-card {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+
+        .message-card p {
+            margin: 5px 0;
+        }
+        
+        .message-card strong {
+            color: #0056b3;
+        }
+
+
+        /* Add Car Button (+) */
+        .add-car-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 50%;
+            border: none;
+            font-size: 36px;
+            line-height: 60px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 1000;
+        }
+        
+        .add-car-btn:hover {
+            background-color: #218838;
+            transform: scale(1.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.9);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-content label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        
+        .modal-content button {
+            width: 100%;
+            padding: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>موقع كراء السيارات برو</h1>
+    </header>
+
+    <div class="container">
+        <h2>السيارات المتوفرة</h2>
+        <div id="car-listings">
+            <!-- Car cards will be inserted here by JavaScript -->
+        </div>
+
+        <div id="messages-section">
+            <h2>طلبات الكراء / الرسائل</h2>
+            <div id="messages-list">
+                <p>لا توجد طلبات حاليا.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- "+" Button to Add a new car -->
+    <button class="add-car-btn" id="addCarBtn">+</button>
+
+    <!-- Modal for adding a new car -->
+    <div id="addCarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addCarModal')">&times;</span>
+            <h3>إضافة سيارة جديدة للكراء</h3>
+            <form id="addCarForm">
+                <label for="carName">اسم السيارة:</label>
+                <input type="text" id="carName" required>
+                
+                <label for="carPrice">الثمن (لليوم):</label>
+                <input type="number" id="carPrice" required>
+                
+                <button type="submit">إضافة السيارة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for renting a car -->
+    <div id="rentCarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('rentCarModal')">&times;</span>
+            <h3>طلب كراء سيارة</h3>
+            <form id="rentCarForm">
+                <input type="hidden" id="rentCarId">
+                
+                <label for="renterName">الاسم الكامل:</label>
+                <input type="text" id="renterName" required>
+                
+                <label for="renterId">رقم البطاقة الوطنية:</label>
+                <input type="text" id="renterId" required>
+
+                <label for="rentDays">عدد أيام الكراء:</label>
+                <input type="number" id="rentDays" min="1" required>
+
+                <label for="pickupLocation">مكان استلام السيارة:</label>
+                <input type="text" id="pickupLocation" required>
+                
+                <button type="submit">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        const addCarBtn = document.getElementById('addCarBtn');
+        const addCarModal = document.getElementById('addCarModal');
+        const rentCarModal = document.getElementById('rentCarModal');
+        const addCarForm = document.getElementById('addCarForm');
+        const rentCarForm = document.getElementById('rentCarForm');
+        const carListings = document.getElementById('car-listings');
+        const messagesList = document.getElementById('messages-list');
+
+        let cars = [
+            { id: 1, name: 'Dacia Logan', price: 250, image: 'https://placehold.co/600x400/007bff/white?text=Dacia' },
+            { id: 2, name: 'Hyundai Accent', price: 300, image: 'https://placehold.co/600x400/28a745/white?text=Hyundai' },
+            { id: 3, name: 'Range Rover Evoque', price: 900, image: 'https://placehold.co/600x400/dc3545/white?text=Range+Rover' }
+        ];
+        let nextCarId = 4;
+
+        function renderCars() {
+            carListings.innerHTML = '';
+            cars.forEach(car => {
+                const carCard = `
+                    <div class="car-card">
+                        <img src="${car.image}" alt="${car.name}">
+                        <div class="car-details">
+                            <h3>${car.name}</h3>
+                            <p class="car-price">${car.price} درهم/اليوم</p>
+                            <button class="rent-btn" onclick="openRentModal(${car.id})">كراء الآن</button>
+                        </div>
+                    </div>
+                `;
+                carListings.innerHTML += carCard;
+            });
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function openRentModal(carId) {
+            document.getElementById('rentCarId').value = carId;
+            openModal('rentCarModal');
+        }
+
+        addCarBtn.onclick = () => openModal('addCarModal');
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal(event.target.id);
+            }
+        }
+
+        addCarForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const carName = document.getElementById('carName').value;
+            const carPrice = document.getElementById('carPrice').value;
+
+            const newCar = {
+                id: nextCarId++,
+                name: carName,
+                price: carPrice,
+                image: `https://placehold.co/600x400/random/white?text=${carName.replace(' ', '+')}`
+            };
+
+            cars.push(newCar);
+            renderCars();
+            addCarForm.reset();
+            closeModal('addCarModal');
+        });
+
+        rentCarForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const carId = document.getElementById('rentCarId').value;
+            const renterName = document.getElementById('renterName').value;
+            const renterId = document.getElementById('renterId').value;
+            const rentDays = document.getElementById('rentDays').value;
+            const pickupLocation = document.getElementById('pickupLocation').value;
+
+            const car = cars.find(c => c.id == carId);
+
+            // Add to messages section
+            if (messagesList.querySelector('p')) {
+                messagesList.innerHTML = ''; // Clear "no messages" text
+            }
+            
+            const messageCard = document.createElement('div');
+            messageCard.className = 'message-card';
+            messageCard.innerHTML = `
+                <h4>طلب جديد لكراء سيارة: <strong>${car.name}</strong></h4>
+                <p><strong>اسم المكتري:</strong> ${renterName}</p>
+                <p><strong>رقم بطاقته الوطنية:</strong> ${renterId}</p>
+                <p><strong>لمدة:</strong> ${rentDays} يوم</p>
+                <p><strong>مكان الاستلام المقترح:</strong> ${pickupLocation}</p>
+                <p><strong>التكلفة الإجمالية:</strong> ${rentDays * car.price} درهم</p>
+            `;
+            messagesList.prepend(messageCard);
+
+            rentCarForm.reset();
+            closeModal('rentCarModal');
+        });
+
+        // Initial Render
+        renderCars();
+    </script>
+
+</body>
+</html>
